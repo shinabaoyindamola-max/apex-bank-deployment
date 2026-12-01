@@ -1,0 +1,21 @@
+{
+  "name": "apex-bank",
+  "version": "1.3.0",
+  "description": "Apex Bank wallet prototype with shared backend and admin controls",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test",
+    "build:web": "node build-web-apps.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.4",
+    "jsonwebtoken": "^9.0.3",
+    "sql.js": "^1.16.0",
+    "uuid": "^14.0.3"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "/admin",
+  "name": "Apex Bank Admin",
+  "short_name": "Apex Admin",
+  "description": "Apex Bank secure administrator console.",
+  "start_url": "/admin",
+  "scope": "/admin",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f8f6",
+  "theme_color": "#094e3d",
+  "icons": [
+    {
+      "src": "/apex-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

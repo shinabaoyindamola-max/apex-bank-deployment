@@ -1,0 +1,20 @@
+{
+  "id": "/customer",
+  "name": "Apex Bank Customer",
+  "short_name": "Apex Customer",
+  "description": "Apex Bank customer wallet and assistance services.",
+  "start_url": "/customer",
+  "scope": "/customer",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f8f6",
+  "theme_color": "#0d6b4b",
+  "icons": [
+    {
+      "src": "/apex-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apex Bank | Admin</title>
+    <meta name="theme-color" content="#094e3d" />
+    <meta name="apex-api-base" content="" />
+    <link rel="manifest" href="/admin.webmanifest" />
+    <link rel="stylesheet" href="/styles.css?v=20261201-2" />
+  </head>
+  <body class="admin-page">
+    <div class="shell admin-shell">
+      <header class="topbar">
+        <div>
+          <img class="brand-mark" src="/apex-logo.svg" alt="Apex Bank logo" />
+          <div class="brand-text">Admin Console</div>
+        </div>
+        <button id="adminLogoutBtn" class="secondary tiny hidden">Logout</button>
+      </header>
+
+      <main>
+        <section id="adminSetupView" class="card auth-card admin-auth hidden">
+          <div class="auth-header">
+            <h1>Set up Apex Bank admin</h1>
+            <p>Create the first administrator from this computer. Choose a unique password of at least 12 characters.</p>
+          </div>
+          <form id="adminSetupForm" class="auth-form active">
+            <input name="username" autocomplete="username" placeholder="Administrator username" required minlength="3" maxlength="32" />
+            <input name="password" type="password" autocomplete="new-password" placeholder="New password (12+ characters)" required minlength="12" />
+            <input name="confirmPassword" type="password" autocomplete="new-password" placeholder="Confirm password" required minlength="12" />
+            <button type="submit">Create administrator</button>
+          </form>
+        </section>
+
+        <section id="adminAuthView" class="card auth-card admin-auth">
+          <div class="auth-header">
+            <h1>Admin access</h1>
+            <p>Sign in to manage reviews. Then scroll to <strong>Groq API and MetaApi settings</strong> to add your GroqCloud key.</p>
+          </div>
+          <p id="adminAccessStatus" class="muted" role="status"></p>
+          <form id="adminLoginForm" class="auth-form active">
+            <input name="username" placeholder="Username" required />
+            <input name="password" type="password" placeholder="Password" required />
+            <button type="submit">Login</button>
+          </form>
+          <button id="adminRecoveryButton" class="secondary" type="button">Forgot admin password?</button>
+        </section>
+
+        <section id="adminRecoveryView" class="card auth-card admin-auth hidden">
+          <div class="auth-header">
+            <h1>Recover admin access</h1>
+            <p>This resets the existing admin credentials and is available only from this computer. Anyone with access to this computer can use local recovery.</p>
+          </div>
+          <form id="adminRecoveryForm" class="auth-form active">
+            <input name="username" autocomplete="username" placeholder="New administrator username" required minlength="3" maxlength="32" />
+            <input name="password" type="password" autocomplete="new-password" placeholder="New password (12+ characters)" required minlength="12" />
+            <input name="confirmPassword" type="password" autocomplete="new-password" placeholder="Confirm new password" required minlength="12" />
+            <button type="submit">Reset admin credentials</button>
+          </form>
+          <p id="adminRecoveryStatus" class="muted" role="status"></p>
+          <button id="adminRecoveryBackButton" class="secondary" type="button">Back to login</button>
+        </section>
+
+        <section id="adminDashboardView" class="hidden">
+          <div class="stats-grid">
+            <div class="card stat">
+              <span>Customers</span>
+              <strong id="customerStat">0</strong>
+            </div>
+            <div class="card stat">
+              <span>Pending deposits</span>
+              <strong id="depositStat">0</strong>
+            </div>
+            <div class="card stat">
+              <span>Total balances</span>
+              <strong id="balanceStat">₦0</strong>
+            </div>
+            <div class="card stat">
+              <span>Identity reviewed</span>
+              <strong id="identityReviewedStat">0</strong>
+            </div>
+            <div class="card stat">
+              <span>Pending airtime</span>
+              <strong id="airtimeStat">0</strong>
+            </div>
+            <div class="card stat">
+              <span>Pending bank transfers</span>
+              <strong id="transferStat">0</strong>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-head">
+              <h3>Customers &amp; identity status</h3>
+            </div>
+            <ul id="adminCustomersList" class="list"></ul>
+          </div>
+
+          <div class="card">
+            <div class="section-head">
+              <h3>Pending deposits</h3>
+            </div>
+            <div id="pendingDepositsList" class="list"></div>
+          </div>
+
+          <div class="card">
+            <div class="section-head">
+              <h3>Pending airtime requests</h3>
+            </div>
+            <p class="muted">Complete airtime externally first, then mark fulfilled. Rejecting a request refunds the held amount.</p>
+            <div id="pendingAirtimeList" class="list"></div>
+          </div>
+
+          <div class="card">
+            <div class="section-head">
+              <h3>Recent deposits</h3>
+              <span class="muted">Latest 100</span>
+            </div>
+            <ul id="adminDepositsList" class="list"></ul>
+          </div>
+
+          <div class="card">
+            <div class="section-head">
+              <h3>Pending external bank transfers</h3>
+            </div>
+            <p class="muted">Send the payment first, then mark it paid with its bank reference. The wallet is debited on completion; rejecting a request leaves the balance unchanged. Pending requests do not reserve funds.</p>
+            <ul id="pendingExternalTransfersList" class="list"></ul>
+          </div>
+
+          <div class="card">
+            <div class="section-head">
+              <h3>Recent transfers</h3>
+              <span class="muted">Latest 100</span>
+            </div>
+            <ul id="adminTransfersList" class="list"></ul>
+          </div>
+
+          <div class="card">
+            <div class="section-head">
+              <h3>Recent transactions</h3>
+            </div>
+            <div id="adminTransactionsList" class="list transactions"></div>
+          </div>
+
+          <div class="card">
+            <div class="section-head">
+              <h3>Manual identity review queue</h3>
+            </div>
+            <div id="kycReviewList" class="list"></div>
+          </div>
+
+          <div class="card">
+            <div class="section-head">
+              <h3>Apex loan applications</h3>
+            </div>
+            <div id="adminLoanList" class="list"></div>
+          </div>
+
+          <div class="card">
+            <div class="section-head">
+              <h3>Community admin compensation settings</h3>
+            </div>
+            <p class="muted">Rank payments are editable. Additional earnings remain unavailable to customers until a measurable rate and rule are configured. Salary credits require reviewed work and explicit funding confirmation. Missed tasks never cause deductions or transfer restrictions.</p>
+            <form id="communitySettingsForm" class="provider-settings-form">
+              <label>Rank 0 monthly payment (₦)</label><input name="rank0" type="number" min="0" required />
+              <label>Rank 1 monthly payment (₦)</label><input name="rank1" type="number" min="0" required />
+              <label>Rank 2 monthly payment (₦)</label><input name="rank2" type="number" min="0" required />
+              <label>Rank 3 monthly payment (₦)</label><input name="rank3" type="number" min="0" required />
+              <label>Rank 4 monthly payment (₦)</label><input name="rank4" type="number" min="0" required />
+              <label>Rank 5 monthly payment (₦)</label><input name="rank5" type="number" min="0" required />
+              <label>Rank 6 monthly payment (₦)</label><input name="rank6" type="number" min="0" required />
+              <label>Approved tasks for next rank</label><input name="promotionTaskThreshold" type="number" min="1" max="100" required />
+              <label>Additional earnings per approved task (₦; zero disables)</label><input name="bonusPerApprovedTask" type="number" min="0" required />
+              <label>Maximum total monthly earnings (₦; up to 60,000)</label><input name="maximumTotalMonthly" type="number" min="0" max="60000" required />
+              <label>Measurable additional-earnings rule</label><textarea name="bonusRuleDescription" rows="3" maxlength="1000"></textarea>
+              <button type="submit">Save community program settings</button>
+            </form>
+            <p id="communitySettingsStatus" class="muted" role="status"></p>
+          </div>
+
+          <div class="card">
+            <div class="section-head">
+              <h3>Community admin applications</h3>
+            </div>
+            <div id="adminCommunityApplications" class="list"></div>
+          </div>
+
+          <div class="card">
+            <div class="section-head">
+              <h3>Community chart/signal work review</h3>
+            </div>
+            <div id="adminCommunityTasks" class="list"></div>
+          </div>
+
+          <div class="card">
+            <div class="section-head">
+              <h3>Monthly community payroll</h3>
+            </div>
+            <input id="communityPayrollMonth" type="month" />
+            <div id="adminCommunityPayroll" class="list"></div>
+          </div>
+
+          <div class="card">
+            <div class="section-head">
+              <h3>School-fee and allowance applications</h3>
+            </div>
+            <div id="adminAidApplications" class="list"></div>
+          </div>
+
+          <div class="card">
+            <div class="section-head">
+              <h3>Groq API and MetaApi settings</h3>
+            </div>
+            <p class="muted">Paste your key from <a href="https://console.groq.com/keys" target="_blank" rel="noreferrer">console.groq.com</a> in the GroqCloud API key field, select <strong>Save API settings locally</strong>, then select <strong>Test Groq connection</strong>. The key is saved only to this computer's ignored .env file and is never shown again.</p>
+            <p id="integrationConfigStatus" class="muted" role="status">Checking local configuration…</p>
+            <form id="integrationSettingsForm" class="provider-settings-form">
+              <label for="groqApiKey">GroqCloud API key</label>
+              <input id="groqApiKey" name="groqApiKey" type="password" autocomplete="new-password" placeholder="Paste your GroqCloud API key here" />
+              <label for="metaApiReadOnlyToken">MetaApi read-only token</label>
+              <input id="metaApiReadOnlyToken" name="metaApiReadOnlyToken" type="password" autocomplete="new-password" placeholder="Read-only token only" />
+              <label for="metaApiTradingToken">MetaApi trade-enabled token</label>
+              <input id="metaApiTradingToken" name="metaApiTradingToken" type="password" autocomplete="new-password" placeholder="Trade-enabled token only" />
+              <button type="submit">Save API settings locally</button>
+            </form>
+            <button id="testGroqConnectionButton" type="button" class="secondary">Test Groq connection</button>
+            <button id="testMetaApiConnectionButton" type="button" class="secondary">Test MetaApi connection</button>
+            <p id="groqConnectionTestStatus" class="muted" role="status">The test sends only a generic ping to Groq, not customer data.</p>
+            <p class="muted">Leave a field empty to keep its saved value. Groq processes customer questions or chart screenshots when customers select Ask AI or Analyze. MetaApi broker credentials are used only for customer-owned MT5 connections and trade execution requires explicit approval. Revoke any token you no longer want this server to use.</p>
+          </div>
+
+          <div class="card">
+            <div class="section-head">
+              <h3>Audit trail</h3>
+            </div>
+            <div id="auditList" class="list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js?v=20261201-2"></script>
+  </body>
+</html>

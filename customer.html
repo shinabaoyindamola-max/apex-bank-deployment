@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apex Bank | Customer</title>
+    <meta name="theme-color" content="#0d6b4b" />
+    <meta name="apex-api-base" content="" />
+    <link rel="manifest" href="/customer.webmanifest" />
+    <link rel="stylesheet" href="/styles.css?v=20261201-2" />
+  </head>
+  <body class="customer-page">
+    <div class="shell customer-shell">
+      <header class="topbar">
+        <div>
+          <img class="brand-mark" src="/apex-logo.svg" alt="Apex Bank logo" />
+          <div class="brand-text">Apex Bank</div>
+        </div>
+        <button id="logoutBtn" class="secondary tiny hidden">Logout</button>
+      </header>
+
+      <main>
+        <section id="authView" class="card auth-card">
+          <div class="auth-header">
+            <h1>Welcome to Apex Bank</h1>
+            <p>Secure mobile banking for everyday life.</p>
+          </div>
+
+          <div class="auth-tabs">
+            <button class="tab active" data-target="registerForm">Register</button>
+            <button class="tab" data-target="loginForm">Login</button>
+          </div>
+
+          <form id="registerForm" class="auth-form active">
+            <input name="fullName" autocomplete="name" placeholder="Full name" required />
+            <input name="phone" type="tel" autocomplete="tel" placeholder="Phone number" required />
+            <input name="email" type="email" autocomplete="email" placeholder="Email address" required />
+            <input name="password" type="password" autocomplete="new-password" placeholder="Password (8+ characters)" minlength="8" required />
+            <button type="submit">Create account</button>
+          </form>
+
+          <form id="loginForm" class="auth-form">
+            <input name="identifier" autocomplete="username" placeholder="Email or phone" required />
+            <input name="password" type="password" autocomplete="current-password" placeholder="Password" required />
+            <button type="submit">Sign in</button>
+          </form>
+          <p class="muted">Your browser may offer to save your login. Apex Bank does not save your password in this browser. There is no password-reset option; keep your password safe.</p>
+        </section>
+
+        <section id="dashboardView" class="hidden">
+          <div class="hero card" id="homeSection">
+            <div>
+              <p class="eyebrow">Available balance</p>
+              <h2 id="balanceLabel">₦0</h2>
+            </div>
+            <div class="account-chip">
+              <span>Apex wallet account</span>
+              <strong id="accountNameLabel">—</strong>
+              <strong id="accountNumberLabel">—</strong>
+              <button id="copyApexAccount" type="button" class="secondary tiny">Copy number</button>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="card">
+              <div class="section-head">
+                <h3>Quick actions</h3>
+              </div>
+              <div class="quick-actions">
+                <button data-action="showDeposit"><span class="action-icon" aria-hidden="true">↓</span><span>Deposit</span></button>
+                <button data-action="showTransfer"><span class="action-icon" aria-hidden="true">↗</span><span>Transfer</span></button>
+                <button data-action="showExternalTransfer"><span class="action-icon" aria-hidden="true">⇢</span><span>Other bank</span></button>
+                <button data-action="showAirtime"><span class="action-icon" aria-hidden="true">◉</span><span>Airtime</span></button>
+                <button data-action="showMt5"><span class="action-icon" aria-hidden="true">MT</span><span>MT5</span></button>
+                <button data-action="showLoans"><span class="action-icon" aria-hidden="true">₦</span><span>Loans</span></button>
+                <button data-action="showCommunity"><span class="action-icon" aria-hidden="true">★</span><span>Community work</span></button>
+                <button data-action="showAid"><span class="action-icon" aria-hidden="true">ED</span><span>Education aid</span></button>
+                <button data-action="showWithdrawalPin"><span class="action-icon" aria-hidden="true">●</span><span>Withdrawal PIN</span></button>
+                <button data-scroll="investmentSection"><span class="action-icon" aria-hidden="true">◆</span><span>Invest</span></button>
+                <button data-action="showKyc"><span class="action-icon" aria-hidden="true">✓</span><span>Verify</span></button>
+                <button data-action="showSupport"><span class="action-icon" aria-hidden="true">?</span><span>Support</span></button>
+              </div>
+            </section>
+
+            <section class="card" id="accountSection">
+              <div class="section-head">
+                <h3>Account details</h3>
+              </div>
+              <dl class="info-list">
+                <div><dt>Registered account name</dt><dd id="customerNameLabel">—</dd></div>
+                <div><dt>Tier</dt><dd id="tierLabel">—</dd></div>
+                <div><dt>KYC</dt><dd id="kycLabel">—</dd></div>
+              </dl>
+            </section>
+          </div>
+
+          <div class="forms-grid">
+            <section class="card form-card hidden" id="depositCard">
+              <h3>Deposit</h3>
+              <p class="muted">Send funds to the official collection account below and submit your transfer reference. Apex administrators review deposits 24/7 and aim to credit your wallet within 10 minutes after confirming payment.</p>
+              <div class="info-list">
+                <div><dt>Bank</dt><dd>Rubies MFB</dd></div>
+                <div><dt>Account name</dt><dd>OYINDAMOLA SHINABA</dd></div>
+                <div><dt>Account number</dt><dd>8880207053</dd></div>
+                <button id="copyCollectionAccount" type="button" class="secondary">Copy collection account</button>
+              </div>
+              <p class="muted">A one-time ₦100 bonus is added after your first approved deposit of ₦500 or more.</p>
+              <h4>Submit deposit for review</h4>
+              <form id="depositForm">
+                <input name="amount" type="number" min="1" step="1" required placeholder="Amount (NGN)" />
+                <input name="bankName" placeholder="Bank you sent from" />
+                <input name="paymentReference" maxlength="100" placeholder="Transfer reference" required />
+                <label for="depositReceiptScreenshot">Payment screenshot (PNG or JPEG, max 1.5 MB; optional)</label>
+                <input id="depositReceiptScreenshot" name="receiptScreenshot" type="file" accept="image/png,image/jpeg" />
+                <img id="depositReceiptPreview" class="hidden deposit-receipt-preview" alt="Preview of the payment screenshot to submit" />
+                <button id="removeDepositReceipt" type="button" class="secondary" disabled>Remove screenshot</button>
+                <p class="muted">The screenshot is sent to Apex administrators for deposit review. Do not include passwords, PINs, or unrelated private information.</p>
+                <button type="submit">Submit deposit</button>
+              </form>
+            </section>
+
+            <section class="card form-card hidden" id="transferCard">
+              <h3>Internal transfer</h3>
+              <form id="transferForm">
+                <input name="recipientIdentifier" placeholder="Recipient account number or phone" required />
+                <input name="amount" type="number" min="10" required placeholder="Transfer amount" />
+                <button type="submit">Preview transfer</button>
+              </form>
+              <p id="transferRecipientPreview" class="recipient-preview hidden" role="status"></p>
+              <div id="transferReceipt" class="investment-result hidden" aria-live="polite"></div>
+            </section>
+
+            <section class="card form-card hidden" id="externalTransferCard">
+              <h3>External transfer</h3>
+              <p id="freeTransfersLabel" class="muted">You have 3 free transfers left this month.</p>
+              <p class="muted">Apex administrators review requests 24/7 and aim to complete them within 10 minutes after confirming payment. Your wallet is charged when the transfer is marked paid; pending requests do not reserve funds. Enter the recipient’s correct bank details and confirm with your four-digit withdrawal PIN.</p>
+              <form id="externalTransferForm">
+                <select name="bankCode" id="externalBankSelect"></select>
+                <input name="bankName" id="externalBankName" type="hidden" />
+                <input name="recipientAccountNumber" placeholder="Recipient account number" required />
+                <input name="recipientName" placeholder="Recipient name registered at that bank" required />
+                <input name="amount" type="number" min="100" required placeholder="Amount (NGN)" />
+                <input name="withdrawalPin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="4-digit withdrawal PIN" required />
+                <button id="externalTransferSubmit" type="submit">Submit withdrawal request</button>
+              </form>
+            </section>
+
+            <section class="card form-card hidden" id="withdrawalPinCard">
+              <h3>Withdrawal PIN</h3>
+              <p id="withdrawalPinStatus" class="muted">Create a four-digit PIN to authorize external-bank withdrawal requests.</p>
+              <form id="withdrawalPinForm">
+                <input name="currentPassword" type="password" autocomplete="current-password" placeholder="Current account password" required />
+                <input name="newPin" type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" placeholder="New 4-digit PIN" required />
+                <input name="confirmPin" type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" placeholder="Confirm 4-digit PIN" required />
+                <button type="submit">Save withdrawal PIN</button>
+              </form>
+            </section>
+
+            <section class="card form-card hidden" id="kycCard">
+              <h3>Manual identity review</h3>
+              <p id="identityReviewStatus" class="muted">Request an administrator review to enable eligible transfers and investment estimates. Only enter the document type and last four digits here; an administrator must review your identity separately through a secure channel.</p>
+              <form id="identityReviewForm">
+                <select name="documentType" required>
+                  <option value="">Choose identity document</option>
+                  <option value="national_id">National identity card</option>
+                  <option value="passport">Passport</option>
+                  <option value="drivers_license">Driver's licence</option>
+                  <option value="voters_card">Voter's card</option>
+                </select>
+                <input name="documentReference" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" placeholder="Last 4 digits only" required />
+                <button type="submit">Request manual review</button>
+              </form>
+            </section>
+
+            <section class="card form-card hidden" id="airtimeCard">
+              <h3>Airtime</h3>
+              <p class="muted">Requests are manually reviewed. The requested amount is held from your wallet while pending; timing is not guaranteed.</p>
+              <form id="airtimeForm">
+                <select name="network" required>
+                  <option value="">Choose network</option>
+                  <option value="MTN">MTN</option>
+                  <option value="Airtel">Airtel</option>
+                  <option value="Glo">Glo</option>
+                  <option value="9mobile">9mobile</option>
+                </select>
+                <input name="phoneNumber" type="tel" inputmode="tel" placeholder="Phone number" required />
+                <input name="amount" type="number" min="50" step="1" placeholder="Amount (NGN)" required />
+                <button type="submit">Request airtime</button>
+              </form>
+            </section>
+
+            <section class="card form-card hidden" id="mt5Card">
+              <h3>Apex MT5 Trading</h3>
+              <p id="mt5Status" class="muted">Connect a customer-owned FBS, Headway, or compatible MT5 account.</p>
+              <form id="mt5ConnectForm">
+                <input name="brokerName" placeholder="Broker name" required />
+                <input name="login" inputmode="numeric" pattern="[0-9]+" placeholder="MT5 login number" required />
+                <input name="server" placeholder="Broker server" required />
+                <input name="password" type="password" autocomplete="new-password" placeholder="MT5 account password" required />
+                <select name="mode" required>
+                  <option value="DEMO">Demo account</option>
+                  <option value="REAL">Real account</option>
+                </select>
+                <p class="muted">The broker password is sent only to the Apex server and is encrypted at rest. Automated trading is disabled until separate customer authorization and explicit risk limits are configured.</p>
+                <button type="submit">Connect MT5 account</button>
+              </form>
+              <div id="mt5AccountList" class="list"></div>
+              <div id="mt5StatusPanel" class="investment-result hidden" aria-live="polite"></div>
+              <h4>Apex AI trading subscriptions</h4>
+              <div id="aiTradingPlans" class="list"></div>
+              <div id="aiTradingSubscriptionStatus" class="muted">Checking subscription…</div>
+              <h4>Broker trading controls</h4>
+              <form id="mt5RiskControlsForm">
+                <select id="mt5RiskAccount" name="accountId" required></select>
+                <input name="maxVolume" type="number" min="0.01" max="100" step="0.01" value="0.10" required placeholder="Maximum trade volume" />
+                <input name="dailyLossLimit" type="number" min="1" step="0.01" required placeholder="Daily loss limit" />
+                <input name="maxOpenPositions" type="number" min="1" max="50" step="1" value="1" required placeholder="Maximum open positions" />
+                <button type="submit">Save risk controls</button>
+              </form>
+              <form id="mt5ManualTradeForm">
+                <select id="mt5ManualTradeAccount" name="accountId" required></select>
+                <select name="action" required>
+                  <option value="BUY">BUY</option>
+                  <option value="SELL">SELL</option>
+                </select>
+                <input name="symbol" placeholder="EURUSD, GBPUSD, or XAUUSD" required />
+                <input name="volume" type="number" min="0.01" max="100" step="0.01" required placeholder="Trade volume" />
+                <input name="stopLoss" type="number" step="any" required placeholder="Stop loss price" />
+                <input name="takeProfit" type="number" step="any" required placeholder="Take profit price" />
+                <label><input name="approved" type="checkbox" required /> I explicitly approve this broker trade</label>
+                <button type="submit">Submit manual broker trade</button>
+              </form>
+              <div id="mt5ManualTradeResult" class="investment-result hidden" aria-live="polite"></div>
+            </section>
+
+            <section class="card form-card hidden" id="loansCard">
+              <h3>Apex Loans</h3>
+              <div id="loanEligibility" class="muted">Checking eligibility…</div>
+              <div id="loanTerms" class="investment-result hidden"></div>
+              <form id="loanApplicationForm">
+                <input name="fullName" placeholder="Full name" required />
+                <input name="dateOfBirth" type="date" placeholder="Date of birth" required />
+                <input name="phoneNumber" type="tel" placeholder="Phone number" required />
+                <input name="residentialAddress" placeholder="Residential address" required />
+                <input name="occupation" placeholder="Occupation" required />
+                <input name="employer" placeholder="Employer or business" required />
+                <input name="monthlyIncome" type="number" min="0" placeholder="Monthly income (₦)" required />
+                <input name="monthlyExpenses" type="number" min="0" placeholder="Monthly expenses (₦)" required />
+                <input name="existingDebts" placeholder="Existing debts and monthly obligations" required />
+                <input name="monthlyDebtPayments" type="number" min="0" placeholder="Existing monthly debt repayments (₦)" required />
+                <input name="loanPurpose" placeholder="Loan purpose" required />
+                <select name="loanPurposeCategory" required>
+                  <option value="">Purpose category</option>
+                  <option value="education">Education</option>
+                  <option value="medical">Medical</option>
+                  <option value="business">Business</option>
+                  <option value="emergency">Emergency</option>
+                  <option value="household">Household</option>
+                  <option value="other">Other</option>
+                </select>
+                <input name="requestedAmount" type="number" min="300" placeholder="Requested amount (₦)" required />
+                <input name="expectedRepaymentDate" type="date" required />
+                <input name="bankName" placeholder="Bank name" required />
+                <input name="bankAccountNumber" placeholder="Bank account number" required />
+                <textarea name="previousBorrowing" rows="2" placeholder="Previous borrowing history" required></textarea>
+                <textarea name="previousRepaymentHistory" rows="2" placeholder="Previous repayment history" required></textarea>
+                <select name="previousBorrowingCategory" required>
+                  <option value="">Previous repayment outcome</option>
+                  <option value="none">No previous borrowing</option>
+                  <option value="repaid">Previously borrowed and repaid</option>
+                  <option value="unpaid">Previously borrowed and not fully repaid</option>
+                  <option value="unknown">Not sure / prefer to discuss with Apex</option>
+                </select>
+                <input name="emergencyContactName" placeholder="Emergency contact full name" required />
+                <input name="emergencyContactPhone" placeholder="Emergency contact phone" required />
+                <input name="nextOfKinFullName" placeholder="Next-of-kin full name" required />
+                <input name="nextOfKinRelationship" placeholder="Next-of-kin relationship" required />
+                <input name="nextOfKinPhone" placeholder="Next-of-kin phone" required />
+                <input name="nextOfKinContact" placeholder="Next-of-kin email or postal contact" required />
+                <label>Supporting documents: identity, proof of address, income evidence (PNG, JPEG or PDF)</label>
+                <input name="loanDocument1" type="file" accept="image/png,image/jpeg,application/pdf" />
+                <input name="loanDocument2" type="file" accept="image/png,image/jpeg,application/pdf" />
+                <input name="loanDocument3" type="file" accept="image/png,image/jpeg,application/pdf" />
+                <label><input name="personalDataConsent" type="checkbox" required /> I consent to Apex processing this application and documents.</label>
+                <label><input name="nextOfKinConsent" type="checkbox" required /> I confirm consent to provide next-of-kin contact details.</label>
+                <label><input name="declaration" type="checkbox" required /> I declare that the application information is true.</label>
+                <button type="submit">Submit loan application</button>
+              </form>
+              <div id="loanApplicationStatus" class="investment-result hidden" aria-live="polite"></div>
+              <div id="loanTermsAcceptance" class="hidden">
+                <p id="loanApprovedTerms" class="muted"></p>
+                <label><input id="loanAcceptTermsCheckbox" type="checkbox" /> I accept these exact loan terms.</label>
+                <button id="loanAcceptTermsButton" type="button">Accept terms</button>
+              </div>
+              <div id="loanHistory" class="list"></div>
+            </section>
+
+            <section class="card form-card hidden" id="communityCard">
+              <h3>Apex community admin work</h3>
+              <p class="muted">Apply to join a listed WhatsApp trading community as a group admin. Applications are reviewed by Apex. Acceptance is not guaranteed. Eligible, approved monthly rank pay is subject to verified work and funded admin authorization.</p>
+              <p id="communityProgramTerms" class="investment-result"></p>
+              <div id="communityMemberStatus" class="muted">Checking membership…</div>
+              <form id="communityApplicationForm">
+                <input name="fullName" placeholder="Full name" required />
+                <input name="phoneNumber" type="tel" placeholder="Phone number" required />
+                <input name="whatsappNumber" type="tel" placeholder="WhatsApp number" required />
+                <label for="communityGroup">WhatsApp group</label>
+                <select id="communityGroup" name="whatsappGroup" required>
+                  <option value="">Choose group</option>
+                  <option value="Forexwizard">Forexwizard</option>
+                  <option value="Unknown">Unknown</option>
+                  <option value="Joker">Joker</option>
+                </select>
+                <textarea name="experience" rows="3" maxlength="1200" placeholder="Relevant group admin/moderation experience" required></textarea>
+                <label><input name="communityDataConsent" type="checkbox" required /> I consent to the secure processing of my application for admin review.</label>
+                <button type="submit">Apply for community admin role</button>
+              </form>
+              <div id="communityWorkPanel" class="hidden">
+                <h4>Submit today's work evidence</h4>
+                <p class="muted">Submit a screenshot for each completed group signal at 8:30 AM, 2:00 PM, and 8:00 PM (Nigeria time). Admin review determines approved task counts. Missed tasks do not trigger wallet deductions or transfer restrictions.</p>
+                <form id="communityWorkForm">
+                  <select name="taskSlot" required>
+                    <option value="">Choose work time</option>
+                    <option value="08:30">8:30 AM</option>
+                    <option value="14:00">2:00 PM</option>
+                    <option value="20:00">8:00 PM</option>
+                  </select>
+                  <input name="chartEvidence" type="file" accept="image/png,image/jpeg" required />
+                  <textarea name="note" rows="2" maxlength="500" placeholder="Optional notes"></textarea>
+                  <button type="submit">Submit work evidence</button>
+                </form>
+                <p id="communityWorkFeedback" class="muted" role="status"></p>
+                <div id="communityWorkProgress" class="investment-result"></div>
+                <div id="communityTaskList" class="list"></div>
+                <div id="communityPayoutList" class="list"></div>
+                <button id="communityReapplyButton" class="secondary hidden" type="button">Reapply for the next 3-month term</button>
+              </div>
+              <div id="communityApplicationFeedback" class="investment-result hidden" role="status"></div>
+            </section>
+
+            <section class="card form-card hidden" id="aidCard">
+              <h3>School-fee and monthly-allowance applications</h3>
+              <p class="muted">Submitting or being shortlisted does not mean funding is approved. Admin decisions and actual available funds are required. No late fees or transfer restrictions apply.</p>
+              <div id="aidProgramStatus" class="muted">Applications are reviewed by Apex administrators.</div>
+              <h4>School-fee assistance</h4>
+              <p class="muted">Apex may pay 30% of an approved invoice directly to the institution. You pay the remaining 70% to the school. Repay the Apex advance in 5 equal monthly installments, starting one month after disbursement. No interest or additional fees. Reapply only after previous assistance is repaid.</p>
+              <form id="schoolAidForm">
+                <select name="institution" required>
+                  <option value="">Choose institution</option>
+                  <option>University of Lagos (UNILAG)</option>
+                  <option>Yaba College of Technology (YABATECH)</option>
+                  <option>National Open University of Nigeria (NOUN)</option>
+                  <option>Ladoke Akintola University of Technology (LAUTECH)</option>
+                  <option>Lagos State University (LASU)</option>
+                  <option>University of Ibadan (UI)</option>
+                  <option>Obafemi Awolowo University (OAU)</option>
+                  <option>University of Nigeria Nsukka (UNN)</option>
+                  <option>Ahmadu Bello University (ABU)</option>
+                  <option>University of Benin (UNIBEN)</option>
+                  <option>Federal University of Technology Akure (FUTA)</option>
+                </select>
+                <input name="programme" placeholder="Programme / course of study" required />
+                <input name="studentId" placeholder="Student registration number" required />
+                <input name="jambRegistrationNumber" placeholder="JAMB registration number" required />
+                <input name="semester" placeholder="Semester / academic session" required />
+                <input name="schoolFeeAmount" type="number" min="1" placeholder="School invoice amount (₦)" required />
+                <input name="parentFullName" placeholder="Parent/guardian full name" required />
+                <input name="parentPhone" type="tel" placeholder="Parent/guardian phone" required />
+                <input name="whatsappGroupAdmin" placeholder="WhatsApp group admin (Forexwizard, Unknown, or Joker)" required />
+                <label>Admission letter, current official fee invoice, parent consent letter, and group-admin reference (PNG, JPEG or PDF)</label>
+                <input name="aidAdmissionDocument" type="file" accept="image/png,image/jpeg,application/pdf" required />
+                <input name="aidInvoiceDocument" type="file" accept="image/png,image/jpeg,application/pdf" required />
+                <input name="aidParentDocument" type="file" accept="image/png,image/jpeg,application/pdf" required />
+                <input name="aidGroupDocument" type="file" accept="image/png,image/jpeg,application/pdf" required />
+                <label><input name="aidDataConsent" type="checkbox" required /> I consent to encrypted storage and authorized-admin review of this application and documents.</label>
+                <label><input name="parentConsent" type="checkbox" required /> I confirm my parent/guardian agreed to provide their details and consented to be contacted about this request.</label>
+                <button type="submit">Apply for school-fee assistance</button>
+              </form>
+              <h4>Monthly allowance advance</h4>
+              <p class="muted">The ₦1,200 allowance is a repayable advance, not a grant. Repay ₦1,200 within two months. No interest or fees. Reapply only after repayment and the two-month reapplication period.</p>
+              <form id="allowanceAidForm">
+                <input name="fullName" placeholder="Full name" required />
+                <input name="phoneNumber" type="tel" placeholder="Your phone number" required />
+                <select name="institution" required>
+                  <option value="">Choose institution</option>
+                  <option>University of Lagos (UNILAG)</option>
+                  <option>Yaba College of Technology (YABATECH)</option>
+                  <option>National Open University of Nigeria (NOUN)</option>
+                  <option>Ladoke Akintola University of Technology (LAUTECH)</option>
+                  <option>Lagos State University (LASU)</option>
+                  <option>University of Ibadan (UI)</option>
+                  <option>Obafemi Awolowo University (OAU)</option>
+                  <option>University of Nigeria Nsukka (UNN)</option>
+                  <option>Ahmadu Bello University (ABU)</option>
+                  <option>University of Benin (UNIBEN)</option>
+                  <option>Federal University of Technology Akure (FUTA)</option>
+                </select>
+                <input name="parentFullName" placeholder="Parent/guardian full name" required />
+                <input name="parentPhone" type="tel" placeholder="Parent/guardian phone" required />
+                <input name="brotherPhone" type="tel" placeholder="Brother/sibling phone" required />
+                <input name="nextOfKinName" placeholder="Next-of-kin full name" required />
+                <input name="nextOfKinPhone" type="tel" placeholder="Next-of-kin phone" required />
+                <input name="whatsappGroupAdmin" placeholder="WhatsApp group admin" required />
+                <label>Parent letter, school letter, and group-admin reference (PNG, JPEG or PDF)</label>
+                <input name="allowanceParentDocument" type="file" accept="image/png,image/jpeg,application/pdf" required />
+                <input name="allowanceSchoolDocument" type="file" accept="image/png,image/jpeg,application/pdf" required />
+                <input name="allowanceGroupDocument" type="file" accept="image/png,image/jpeg,application/pdf" required />
+                <label><input name="aidDataConsent" type="checkbox" required /> I consent to encrypted storage and authorized-admin review.</label>
+                <label><input name="parentConsent" type="checkbox" required /> My parent/guardian has consented to provide contact details.</label>
+                <button type="submit">Apply for ₦1,200 monthly allowance advance</button>
+              </form>
+              <div id="aidApplicationFeedback" class="investment-result hidden" role="status"></div>
+              <div id="aidApplicationList" class="list"></div>
+              <div id="aidAwardList" class="list"></div>
+            </section>
+
+            <section class="card form-card hidden" id="supportCard">
+              <h3>Customer support</h3>
+              <form id="supportForm">
+                <input name="subject" placeholder="Subject" required />
+                <textarea name="message" rows="3" placeholder="Describe your issue" required></textarea>
+                <button type="submit">Create ticket</button>
+              </form>
+            </section>
+
+          </div>
+
+          <section class="card investment-card" id="investmentSection">
+            <div class="section-head">
+              <h3>Investment plan preview</h3>
+              <span class="status-pill status-neutral">Plan calculator</span>
+            </div>
+            <p class="muted">Choose a plan and amount from ₦2,000 to ₦5,000,000. The calculator uses the rate and term displayed for each plan.</p>
+            <form id="investmentEstimateForm" class="investment-form">
+              <label for="investmentPlan">Plan label</label>
+              <select id="investmentPlan" name="plan" required>
+                <option value="apex_x">Apex X — 14% / 30 days</option>
+                <option value="dangote">Dangote — 13% / 60 days</option>
+                <option value="jokernexus">JokerNexus — 12% / 90 days</option>
+                <option value="apex_investment">Apex Investment — 11% / 120 days</option>
+              </select>
+              <label for="investmentAmount">Amount to estimate</label>
+              <input id="investmentAmount" name="amount" type="number" min="2000" max="5000000" step="1" required placeholder="Amount in naira" />
+              <button type="submit">Calculate estimate</button>
+            </form>
+            <div id="investmentEstimateResult" class="investment-result hidden" aria-live="polite"></div>
+            <p class="investment-disclaimer">The calculator shows projected amounts; it does not reserve or transfer funds.</p>
+            <div class="card">
+              <div class="scanner-heading">
+                <svg class="scanner-ai-icon" viewBox="0 0 32 32" aria-hidden="true">
+                  <path d="M16 3.5 18.9 12l8.6 3.1-8.6 2.8-2.9 8.6-2.9-8.6-8.6-2.8 8.6-3.1L16 3.5Z" />
+                  <path d="m25.4 3 .9 2.7L29 6.6l-2.7 1L25.4 10l-1-2.4-2.4-1 2.4-.9.9-2.7Z" />
+                </svg>
+                <h4>Apex AI Forex &amp; Crypto scanner</h4>
+              </div>
+              <p class="muted">Upload H4, H1, and M15 chart screenshots for a combined multi-timeframe analysis. The scanner provides chart insights and does not place trades.</p>
+              <div class="scanner-access">
+                <strong>Weekly scanner access — ₦2,000</strong>
+                <p id="scannerSubscriptionStatus" class="muted" role="status">Checking scanner access…</p>
+                <button id="purchaseScannerButton" type="button" disabled>Purchase 7-day access — ₦2,000</button>
+                <p class="muted">Payment is deducted from your wallet at purchase. Access expires after 7 days; it does not renew automatically.</p>
+                <p id="scannerPurchaseFeedback" class="hidden" role="status" aria-live="polite"></p>
+              </div>
+              <label for="chartH4Screenshot">Upload 4-hour (H4) chart</label>
+              <input id="chartH4Screenshot" type="file" accept="image/png,image/jpeg" disabled />
+              <img id="chartH4Preview" class="hidden" alt="Local preview of the selected H4 chart" />
+              <label for="chartH1Screenshot">Upload 1-hour (H1) chart</label>
+              <input id="chartH1Screenshot" type="file" accept="image/png,image/jpeg" disabled />
+              <img id="chartH1Preview" class="hidden" alt="Local preview of the selected H1 chart" />
+              <label for="chartM15Screenshot">Upload 15-minute (M15) chart</label>
+              <input id="chartM15Screenshot" type="file" accept="image/png,image/jpeg" disabled />
+              <img id="chartM15Preview" class="hidden" alt="Local preview of the selected M15 chart" />
+              <p id="chartScannerStatus" class="muted" role="status">Upload H4, H1, and M15 chart screenshots, then select Analyze.</p>
+              <form id="chartScannerForm">
+                <p class="muted">Selecting Analyze sends all three chart screenshots to the AI service. Do not upload images containing private account information or credentials.</p>
+                <div class="chart-actions">
+                  <button id="analyzeChartsButton" type="submit" disabled>Analyze with Apex AI</button>
+                  <button id="clearChartsButton" type="button" class="secondary" disabled>Clear charts and analysis</button>
+                </div>
+              </form>
+              <div id="chartAnalysisResult" class="investment-result ai-report hidden" role="status" aria-live="polite"></div>
+              <div class="ai-support">
+                <h4>Apex AI assistant</h4>
+                <p id="aiProviderStatus" class="muted" role="status">Checking AI assistant…</p>
+                <form id="supportAssistantForm">
+                  <label for="supportQuestion">Ask a support question</label>
+                  <textarea id="supportQuestion" name="question" rows="3" maxlength="2000" placeholder="Ask a general question about Apex Bank" required></textarea>
+                  <p class="muted">Pressing Ask AI sends your question to the AI service. Do not include passwords, PINs, account numbers, API keys, or broker credentials.</p>
+                  <button id="supportAssistantSubmit" type="submit" class="secondary" disabled>Ask AI</button>
+                </form>
+                <div id="supportAssistantAnswer" class="investment-result ai-report hidden" role="status" aria-live="polite"></div>
+              </div>
+            </div>
+          </section>
+
+          <div class="card">
+            <div class="section-head">
+              <h3>Notifications</h3>
+            </div>
+            <ul id="notificationList" class="list"></ul>
+          </div>
+
+          <div class="card" id="transactionHistory">
+            <div class="section-head">
+              <h3>Transaction history</h3>
+            </div>
+            <div id="transactionList" class="list transactions"></div>
+          </div>
+        </section>
+      </main>
+      <nav id="customerBottomNav" class="mobile-nav hidden" aria-label="Main navigation">
+        <button type="button" class="active" data-scroll="homeSection"><span aria-hidden="true">⌂</span>Home</button>
+        <button type="button" data-scroll="transactionHistory"><span aria-hidden="true">↕</span>Activity</button>
+        <button type="button" data-scroll="investmentSection"><span aria-hidden="true">◆</span>Invest</button>
+        <button type="button" data-scroll="accountSection"><span aria-hidden="true">●</span>Account</button>
+      </nav>
+    </div>
+
+    <script src="/app.js?v=20261201-2"></script>
+  </body>
+</html>

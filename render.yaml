@@ -1,0 +1,51 @@
+services:
+  - type: web
+    name: apex-bank-api
+    runtime: node
+    plan: starter
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    disk:
+      name: apex-bank-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 10
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: APEX_INTEGRATION_SETTINGS_PATH
+        value: /opt/render/project/src/data/integration-settings.env
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATA_ENCRYPTION_KEY
+        generateValue: true
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: APP_ALLOWED_ORIGINS
+        value: https://apex-customer-app.onrender.com,https://apex-admin-app.onrender.com
+
+  - type: web
+    name: apex-customer-app
+    runtime: static
+    buildCommand: npm ci && npm run build:web -- customer
+    staticPublishPath: ./dist/customer
+    envVars:
+      - key: APEX_API_BASE
+        fromService:
+          type: web
+          name: apex-bank-api
+          property: host
+
+  - type: web
+    name: apex-admin-app
+    runtime: static
+    buildCommand: npm ci && npm run build:web -- admin
+    staticPublishPath: ./dist/admin
+    envVars:
+      - key: APEX_API_BASE
+        fromService:
+          type: web
+          name: apex-bank-api
+          property: host
