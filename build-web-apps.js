@@ -2,7 +2,9 @@ const fs = require('fs');
 const path = require('path');
 
 const projectDir = __dirname;
-const publicDir = path.join(projectDir, 'public');
+const publicDir = fs.existsSync(path.join(projectDir, 'public'))
+  ? path.join(projectDir, 'public')
+  : projectDir;
 const targets = {
   customer: {
     html: 'customer.html',

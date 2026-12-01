@@ -1137,7 +1137,10 @@ app.use((req, res, next) => {
   }
   next();
 });
-app.use(express.static(path.join(__dirname, 'public')));
+const publicDir = fs.existsSync(path.join(__dirname, 'public'))
+  ? path.join(__dirname, 'public')
+  : __dirname;
+app.use(express.static(publicDir));
 
 const apiLimiter = rateLimit({ windowMs: 60 * 1000, max: 120, standardHeaders: true, legacyHeaders: false });
 const aiLimiter = rateLimit({
@@ -4518,12 +4521,12 @@ app.post('/api/admin/loans/applications/:applicationId/disburse', requireAdmin, 
   res.status(201).json({ ok: true, loanId, balance: newBalance, principal: terms.principal, repaymentAmount: terms.repaymentAmount, dueAt });
 });
 app.get('/customer', (req, res) => {
-  const filePath = path.join(__dirname, 'public', 'customer.html');
+  const filePath = path.join(publicDir, 'customer.html');
   res.type('html').send(fs.readFileSync(filePath, 'utf8'));
 });
 
 app.get('/admin', (req, res) => {
-  const filePath = path.join(__dirname, 'public', 'admin.html');
+  const filePath = path.join(publicDir, 'admin.html');
   res.type('html').send(fs.readFileSync(filePath, 'utf8'));
 });
 
